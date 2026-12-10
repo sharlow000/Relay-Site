@@ -1,12 +1,131 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, intial-scale 1.0">
-    <title>Relay | Household Supply Sharing</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay | Features</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body class="page-features">
 
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo" aria-label="Relay Home">
+        <span class="logo-text">Relay</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html" class="active" aria-current="page">Features</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-signin">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="features-main">
+
+    <section class="features-hero">
+      <h1>How Relay keeps things running</h1>
+      <p class="hero-sub">
+        Track shared household staples, post one-off requests, and rotate whose turn it is to restock.
+      </p>
+      <div class="hero-cta-row">
+        <a href="login.html" class="btn btn-primary">Start your household</a>
+        <a href="dashboard.html?demo=true" class="btn-how-outline">Explore 123 Lane demo &rarr;</a>      </div>
+    </section>
+
+    <section class="features-grid-section" aria-label="Core features">
+      <div class="features-grid">
+
+        <article class="feature-card feature-wide">
+          <div class="feature-copy">
+            <span class="feature-tag tag-orange">Automatic Rotation</span>
+            <h2>Fair turns, tracked per item</h2>
+            <p>
+                Every staple cycles through your roommates in order. Once you mark an item stocked, Relay automatically passes the turn to the next person.            </p>
+          </div>
+  
+          <div class="feature-preview-box" aria-hidden="true">
+            <div class="mini-staple-card">
+              <span class="mini-badge">Running low</span>
+              <div class="mini-icon-box">
+                <img src="images/toilet-paper.png" alt="Toilet Paper" />
+              </div>
+              <div class="mini-card-body">
+                <h3>Toilet Paper</h3>
+                <p class="mini-meta">12-Pack Mega Rolls</p>
+                <div class="mini-footer">
+                  <div class="mini-turn">
+                    <span class="avatar">S</span>
+                    <span>Susie's turn</span>
+                  </div>
+                  <span class="mini-action-pill">I'll get it</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div>
+            <span class="feature-tag tag-pink">Real-Time Status</span>
+            <h2>Running low vs. Out!</h2>
+            <p>
+              Tap any staple's badge to flag low supplies early; urgent items stay at the top of your dashboard while stocked items tuck below.
+            </p>
+          </div>
+          <div class="badge-showcase" aria-hidden="true">
+            <span class="demo-pill pill-green">Stocked</span>
+            <span class="demo-pill pill-orange">Running low</span>
+            <span class="demo-pill pill-pink">Out!</span>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div>
+            <span class="feature-tag tag-teal">Shared Requests</span>
+            <h2>One-off house requests</h2>
+            <p>
+              Need trash bags, Brita filters, or olive oil before the weekend? Drop a quick request to the board so whoever is at the store can claim it.
+            </p>
+          </div>
+          <div class="request-mini-row" aria-hidden="true">
+            <div>
+              <strong>Trash Bags (13 gal)</strong>
+              <span>Requested by Maya · Claimed by Sam</span>
+            </div>
+            <span class="mini-action-pill">Claimed</span>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div>
+            <span class="feature-tag tag-orange">Purchase History</span>
+            <h2>Receipt log &amp; spend totals</h2>
+            <p>
+              Every restock logs automatically to Activity, where roommates can drop in optional receipt prices anytime.
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div>
+            <span class="feature-tag tag-teal">Multi-Household</span>
+            <h2>Switch houses in one click</h2>
+            <p>
+              Managing both your apartment and a summer sublet? Jump between households right from the top navigation bar without logging out.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
 
 </body>
 </html>

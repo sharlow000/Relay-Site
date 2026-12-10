@@ -1,81 +1,94 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, intial-scale 1.0">
-    <title>Relay | Household Supply Sharing</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay | Requests</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body class="page-request">
-<body class="page-dashboard">
-<header class="site-header">
+
+  <header class="site-header">
     <div class="nav-container">
-      <a href="index.html" class="logo">Relay</a>
-      <nav class="main-nav">
+      <a href="dashboard.html" class="logo" aria-label="Relay Home">
+        <span class="logo-text">Relay</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="dashboard.html">Dashboard</a></li>
-          <li><a href="requests.html">Requests</a></li>
+          <li><a href="request.html" class="active" aria-current="page">Requests</a></li>
           <li><a href="activity.html">Activity</a></li>
         </ul>
       </nav>
+
       <div class="nav-actions">
-        <a href="login.html" class="btn-signin">Sign In</a>
+        <details class="household-menu">
+          <summary class="household-trigger" aria-label="Switch household, currently 123 Lane">
+            <span>123 Lane</span>
+            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="household-dropdown" role="menu">
+            <a href="#" class="dropdown-item active" role="menuitem">
+              <span>123 Lane</span>
+              <span class="checkmark" aria-hidden="true">✓</span>
+            </a>
+            <a href="profile.html#edit-house" class="dropdown-item" role="menuitem">Edit household</a>
+            <a href="profile.html#join-house" class="dropdown-item" role="menuitem">+ Add or join household</a>
+            <hr class="dropdown-divider">
+            <a href="login.html" class="dropdown-item sign-out" role="menuitem">Sign out</a>
+          </div>
+        </details>
+
+        <a href="profile.html" class="profile-pic" title="Susie" aria-label="Susie's profile">S</a>
       </div>
     </div>
   </header>
 
-
   <main class="request-main">
     <section class="requests-section">
+      <div class="requests-header">
         <h1>Open requests</h1>
+        <button type="button" id="open-request-modal" class="btn btn-primary">+ Add Request</button>
+      </div>
 
-        <div class="filter-bar">
-            <button type="button" class="filter-pill active">All</button>
-            <button type="button" class="filter-pill">Mine</button>
-            <button type="button" class="filter-pill">Claimed</button>
-        </div>
+      <div class="filter-bar">
+        <button type="button" class="filter-pill active" data-filter="all">All</button>
+        <button type="button" class="filter-pill" data-filter="mine">Mine</button>
+        <button type="button" class="filter-pill" data-filter="claimed">Claimed</button>
+      </div>
 
-        <div class="requests-card">
-            <div class="request-row">
-                <div class="request-item">
-                    <h2 class="request-title">Laundry detergent</h2>
-                    <p class="request-meta">Free and clear</p>
-                </div>
-                <div class="request-user">
-                    <span>Requested by Maya</span>
-                    <span class="mini-avatar"></span>
-                </div>
-                <button type="button" class="btn-claim">Claim</button>
-        </div>
+      <div class="requests-card" id="requests-list"></div>
 
-            <div class="request-row">
-                <div class="request-item">
-                    <h2 class="request-title">Marshmallows</h2>
-                    <p class="request-meta">Jiffy</p>
-                </div>
-                <div class="request-user">
-                    <span>Requested by Sam</span>
-                    <span class="mini-avatar"></span>
-                </div>
-                <button type="button" class="btn-claim">Claim</button>
-        </div>
+      <dialog id="add-request-modal" class="staple-modal">
+        <form id="add-request-form" method="dialog">
+          <div class="modal-header">
+            <h2>Add a Request</h2>
+            <button type="button" class="close-btn" aria-label="Close">&times;</button>
+          </div>
 
-            <div class="request-row">
-                <div class="request-item">
-                    <h2 class="request-title">Laundry detergent</h2>
-                    <p class="request-meta">Free and clear</p>
-                </div>
-                <div class="request-user">
-                    <span>Requested by Jordan</span>
-                    <span class="mini-avatar"></span>
-                </div>
-                <button type="button" class="btn-claim">Claim</button>
-        </div>
+          <div class="form-group">
+            <label for="req-name">Item name</label>
+            <input type="text" id="req-name" maxlength="32" placeholder="e.g., Paper towels" required />
+          </div>
+
+          <div class="form-group">
+            <label for="req-note">Detail or size</label>
+            <input type="text" id="req-note" maxlength="40" placeholder="e.g., 6-pack mega rolls" />
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary">Add to list</button>
+          </div>
+        </form>
+      </dialog>
     </section>
+  </main>
 
-
-
-
-
-
-
+  <script src="script.js"></script>
+</body>
+</html>
  

@@ -1,38 +1,60 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, intial-scale 1.0">
-    <title>Relay | Household Supply Sharing</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay | Sign In</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body class="page-login">
 
-    <header class="site-header">
+  <header class="site-header">
     <div class="nav-container">
-      <a href="index.html" class="logo">Relay</a>
-      <nav class="main-nav">
+      <a href="index.html" class="logo" aria-label="Relay Home">
+        <span class="logo-text">Relay</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
-          <li><a href="how-it-works.html">How It Works</a></li>
           <li><a href="features.html">Features</a></li>
         </ul>
       </nav>
-      <div class="nav-actions">
-        <a href="login.html" class="btn-signin">Sign In</a>
-      </div>
     </div>
   </header>
 
-  <main class="login-section">
-    <div class="login-card">
+  <main>
+    <section class="login-section">
+
+      <div id="login-view" style="width: 100%;">
         <h1>Log into Relay</h1>
-        <p class="subhead"> Welcome Back To Your Household Rotation.</p>
-        <input type="text" placeholder="Username or Email" required>
-        <input type="text" placeholder="Password" required>
-        <a class="btn btn-primary" href="dashboard.html">Join Now</a>
-    </div>
+        <p class="subhead">Welcome back to your household rotation.</p>
+
+        <form class="login-card" id="login-form">
+          <input type="email" placeholder="Email" pattern=".+@.+\..+" title="Enter a valid email (e.g. name@example.com)" required>
+          <input type="password" placeholder="Password" minlength="6" pattern=".{6,}" title="Password must be at least 6 characters" required>
+          <button type="submit" class="login-btn">Login</button>
+          <p>Don't have an account? <a href="#" id="show-register">Register</a></p>
+        </form>
+      </div>
+
+      <div id="register-view" style="display: none; width: 100%;">
+        <h1>Join Relay</h1>
+        <p class="subhead">Start tracking shared staples with your household.</p>
+
+        <form class="login-card" id="register-form">
+          <input type="text" placeholder="First Name" required>
+          <input type="email" placeholder="Email" pattern=".+@.+\..+" title="Enter a valid email (e.g. name@example.com)" required>
+          <input type="password" placeholder="Create Password (6+ characters)" minlength="6" pattern=".{6,}" title="Password must be at least 6 characters" required>
+          <button type="submit" class="login-btn">Create Account</button>
+          <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+        </form>
+      </div>
+
+    </section>
   </main>
 
+  <script src="script.js"></script>
 </body>
 </html>

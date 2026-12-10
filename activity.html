@@ -1,88 +1,153 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, intial-scale 1.0">
-    <title>Relay | Household Supply Sharing</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay | Activity &amp; History</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body class="page-activity">
-<body class="page-dashboard">
-<header class="site-header">
+
+  <header class="site-header">
     <div class="nav-container">
-      <a href="index.html" class="logo">Relay</a>
-      <nav class="main-nav">
+      <a href="dashboard.html" class="logo" aria-label="Relay Home">
+        <span class="logo-text">Relay</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="dashboard.html">Dashboard</a></li>
-          <li><a href="requests.html">Requests</a></li>
-          <li><a href="activity.html">Activity</a></li>
+          <li><a href="request.html">Requests</a></li>
+          <li><a href="activity.html" class="active" aria-current="page">Activity</a></li>
         </ul>
       </nav>
+
       <div class="nav-actions">
-        <a href="login.html" class="btn-signin">Sign In</a>
+        <details class="household-menu">
+          <summary class="household-trigger" aria-label="Switch household, currently 123 Lane">
+            <span>123 Lane</span>
+            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="household-dropdown" role="menu">
+            <a href="#" class="dropdown-item active" role="menuitem">
+              <span>123 Lane</span>
+              <span class="checkmark" aria-hidden="true">✓</span>
+            </a>
+            <a href="profile.html#edit-house" class="dropdown-item" role="menuitem">Edit household</a>
+            <a href="profile.html#join-house" class="dropdown-item" role="menuitem">+ Add or join household</a>
+            <hr class="dropdown-divider">
+            <a href="login.html" class="dropdown-item sign-out" role="menuitem">Sign out</a>
+          </div>
+        </details>
+
+        <a href="profile.html" class="profile-pic" title="Susie" aria-label="Susie's profile">S</a>
       </div>
     </div>
   </header>
 
+  <main class="activity-main">
 
-  <main class="dashboard-main">
-    <section class="staples-section" aria-labelledby="staples-heading">
-    <div class="section-header">
-      <div class="section-title-group">
-        <h1>Money spent this month</h1>
-        <p class="subhead"> Whose turn is it to restock each household essential.</p>
+    <div class="activity-page-header">
+      <div>
+        <h1>Household Activity</h1>
+        <p class="activity-subtitle">Track who bought what, add receipt prices, and check item rotation history.</p>
+      </div>
+      <button type="button" id="open-log-modal-btn" class="btn btn-primary">+ Log Purchase</button>
+    </div>
+
+    <section class="member-summary-grid" id="member-summary-grid" aria-label="Purchases by roommate"></section>
+
+    <div class="activity-layout">
+
+      <section class="activity-feed-panel" aria-labelledby="feed-heading">
+        <div class="panel-header-row">
+          <h2 id="feed-heading">Purchase Log</h2>
+
+          <div class="filter-pills" id="person-filter-tabs" role="tablist" aria-label="Filter purchases by roommate">
+            <button type="button" class="filter-pill active" data-person="All">All</button>
+            <button type="button" class="filter-pill" data-person="Susie">Susie</button>
+            <button type="button" class="filter-pill" data-person="Maya">Maya</button>
+            <button type="button" class="filter-pill" data-person="Sam">Sam</button>
+          </div>
         </div>
-        <button type="button" class="btn btn-primary">+ Add Staple</button>
-      </div>
 
-      <div class="staples-list">
+        <div class="activity-list" id="activity-log-list"></div>
+      </section>
 
-        <article class="staple-card">
-          <button type="button" class="btn-swap" aria-label="Swap Item">⇄</button>
-          <div class="staple-icon-box bg-sage">
-            <img src="" alt="">
+      <aside class="rotation-sidebar" aria-label="Item history">
+        <div class="sidebar-card">
+          <div class="sidebar-card-head">
+            <h3>History by Item</h3>
           </div>
-          <h2 class="staple-title">Toilet paper</h2>
-          <p class="staple-meta">12-roll pack</p>
-          <div class="assignee-row">
-            <span class="avatar avatar-pink">M</span>
-            <span class="assignee-name">Maya's turn</span>
-          </div>
-          <button type="button" class="btn btn-primary btn-full">I'll get it</button>
-        </article>
+          <p class="sidebar-hint">Pick a staple to see every past buyer, price, and whose turn is next.</p>
 
-          
-        <article class="staple-card">
-          <button type="button" class="btn-swap" aria-label="Swap Item">⇄</button>
-          <div class="staple-icon-box bg-sage">
-            <img src="" alt="">
-          </div>
-          <h2 class="staple-title">Dish soap</h2>
-          <p class="staple-meta">Fragrance-free</p>
-          <div class="assignee-row">
-            <span class="avatar avatar-pink">M</span>
-            <span class="assignee-name">Maya's turn</span>
-          </div>
-          <button type="button" class="btn btn-primary btn-full">I'll get it</button>
-        </article>
-        
-           <article class="staple-card is-your-turn">
-          <button type="button" class="btn-swap" aria-label="Swap Item">⇄</button>
-          <div class="staple-icon-box bg-sage">
-            <img src="" alt="">
-          </div>
-          <h2 class="staple-title">Dish soap</h2>
-          <p class="staple-meta">Fragrance-free</p>
-          <div class="assignee-row">
-            <span class="avatar avatar-pink">M</span>
-            <span class="assignee-name">Maya's turn</span>
-          </div>
-          <button type="button" class="btn btn-primary btn-full">I'll get it</button>
-        </article>
-        
-      </div>
-   </section>
+          <label for="item-history-select" class="sr-only">Choose a household item</label>
+          <select id="item-history-select" class="item-select"></select>
+
+          <div id="item-next-turn-banner" class="next-turn-callout"></div>
+
+          <ul id="item-history-timeline" class="item-timeline"></ul>
+        </div>
+      </aside>
+
+    </div>
+
   </main>
 
+  <dialog id="log-purchase-modal" class="staple-modal">
+    <form id="log-purchase-form" method="dialog">
+      <div class="modal-header">
+        <h2>Log a purchase</h2>
+        <button type="button" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
 
+      <div class="form-group">
+        <label for="purchase-item">Item purchased</label>
+        <input
+          type="text"
+          id="purchase-item"
+          list="staple-suggestions"
+          placeholder="e.g., Toilet paper"
+          required
+        />
+        <datalist id="staple-suggestions">
+          <option value="Toilet paper"></option>
+          <option value="Trash Bags"></option>
+          <option value="Dish Soap"></option>
+          <option value="Paper towels"></option>
+        </datalist>
+      </div>
+
+      <div class="form-row-two">
+        <div class="form-group">
+          <label for="purchase-buyer">Bought by</label>
+          <select id="purchase-buyer" required>
+            <option value="Susie" selected>Susie</option>
+            <option value="Maya">Maya</option>
+            <option value="Sam">Sam</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="purchase-price">Price ($ optional)</label>
+          <input type="number" id="purchase-price" step="0.01" min="0" placeholder="14.99" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="purchase-date">Date</label>
+        <input type="date" id="purchase-date" required />
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary">Save to Activity</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>

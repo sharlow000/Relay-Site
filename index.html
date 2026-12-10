@@ -5,24 +5,24 @@
     <title>Relay | Household Supply Sharing</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body class="page-home">
-    <header class="site-header">
-    <div class="nav-container">
-        <a href="index.html" class="logo">Relay</a>
 
-        <nav class="main-nav">
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="how-it-works.html">How It Works</a></li>
-                <li><a href="features.html">Features</a></li>
-            </ul>
-        </nav>
-
-        <div class="nav-actions">
-            <a href="login.html" class="btn-signin">Sign In</a>
-        </div>
+<header class="site-header">
+  <div class="nav-container">
+    <a href="index.html" class="logo" aria-label="Relay Home">
+      <span class="logo-text">Relay</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a href="index.html"class="active" aria-current="page">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+        <a href="login.html" class="btn-signin">Sign In</a>
     </div>
-    </header>
+</header>
 
 <section class="hero">
     <div class="hero-container">
@@ -30,6 +30,44 @@
   <p class="subhead">Shared household essentials tracked, rotated, and handled automatically.</p>
   <a class="btn btn-primary" href="login.html">Join Now</a>
   </div>
-
   <img src="images/landingpage.svg" alt="Neighborhood Street Illustration" class="hero-illustration">
+</section>
+
+<section class="home-how-section" id="how-it-works" aria-labelledby="how-heading">
+  <div class="home-how-container">
+    <div class="home-how-header">
+      <h2 id="how-heading">Three steps to a stocked apartment</h2>
+      <p>No spreadsheets, no Venmo math, and no passive-aggressive texts.</p>
+    </div>
+
+    <div class="home-steps-grid">
+      <article class="home-step-card">
+        <div class="home-step-top">
+          <span class="home-step-badge">1</span>
+        </div>
+        <h3>Set up your house</h3>
+        <p>Create your household (like <strong>123 Lane</strong>) and add the roommates you split everyday supplies with.</p>
+      </article>
+
+      <article class="home-step-card">
+        <div class="home-step-top">
+          <span class="home-step-badge">2</span>
+        </div>
+        <h3>Flag when things run low</h3>
+        <p>Tap a staple badge to switch it from <strong>Stocked</strong> to <strong>Running low</strong> or <strong>Out!</strong> so everyone sees what’s needed.</p>
+      </article>
+
+      <article class="home-step-card">
+        <div class="home-step-top">
+          <span class="home-step-badge">3</span>
+        </div>
+        <h3>Claim a run &amp; pass the turn</h3>
+        <p>Hit <strong>I’ll get it</strong> when you’re heading to the store—once restocked, Relay automatically rotates to the next roommate.</p>
+      </article>
+    </div>
+
+    <div class="home-how-footer">
+      <a href="features.html" class="btn-how-outline">Explore all features &rarr;</a>
+    </div>
+  </div>
 </section>

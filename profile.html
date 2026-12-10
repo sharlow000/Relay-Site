@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay | Account &amp; Household</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="page-profile">
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="dashboard.html" class="logo" aria-label="Relay Home">
+        <span class="logo-text">Relay</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="request.html">Requests</a></li>
+          <li><a href="activity.html">Activity</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <details class="household-menu">
+          <summary class="household-trigger" aria-label="Switch household, currently 123 Lane">
+            <span>123 Lane</span>
+            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="household-dropdown" role="menu">
+            <a href="#" class="dropdown-item active" role="menuitem">
+              <span>123 Lane</span>
+              <span class="checkmark" aria-hidden="true">✓</span>
+            </a>
+            <a href="profile.html#edit-house" class="dropdown-item" role="menuitem">Edit household</a>
+            <a href="profile.html#join-house" class="dropdown-item" role="menuitem">+ Add or join household</a>
+            <hr class="dropdown-divider">
+            <a href="login.html" class="dropdown-item sign-out" role="menuitem">Sign out</a>
+          </div>
+        </details>
+
+        <a href="profile.html" class="profile-pic" title="Susie" aria-label="Susie's profile">S</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="profile-main">
+
+    <div class="activity-page-header">
+      <div>
+        <h1>Account &amp; Household</h1>
+        <p class="activity-subtitle">Manage your profile, roommate rotation order, and active household.</p>
+      </div>
+      <button type="button" id="modal-reset-demo-btn" class="btn-secondary-teal">Reset Demo Data</button>
+    </div>
+
+    <section class="member-summary-grid" aria-label="Your household snapshot">
+      <article class="member-stat-card">
+        <div class="member-stat-left">
+          <span class="member-stat-avatar" id="stat-avatar-badge">S</span>
+          <div>
+            <span class="member-stat-name">Staples On Deck</span>
+            <span class="member-stat-count">Assigned to your turn</span>
+          </div>
+        </div>
+        <div class="member-stat-total">
+          <span class="member-stat-amount" id="stat-on-deck">0</span>
+          <span class="member-stat-label">Items</span>
+        </div>
+      </article>
+
+      <article class="member-stat-card">
+        <div class="member-stat-left">
+          <span class="member-stat-avatar" style="background: #4f868e;">R</span>
+          <div>
+            <span class="member-stat-name">Open Requests</span>
+            <span class="member-stat-count">Added by you</span>
+          </div>
+        </div>
+        <div class="member-stat-total">
+          <span class="member-stat-amount" id="stat-my-requests">0</span>
+          <span class="member-stat-label">Requests</span>
+        </div>
+      </article>
+
+      <article class="member-stat-card">
+        <div class="member-stat-left">
+          <span class="member-stat-avatar" style="background: var(--orange-accent, #e67312);">$</span>
+          <div>
+            <span class="member-stat-name">Logged Spend</span>
+            <span class="member-stat-count">Tracked in Activity</span>
+          </div>
+        </div>
+        <div class="member-stat-total">
+          <span class="member-stat-amount" id="stat-my-spend">$0.00</span>
+          <span class="member-stat-label">Total</span>
+        </div>
+      </article>
+    </section>
+
+    <div class="activity-layout">
+
+      <!-- Left Column: My Profile -->
+      <section class="activity-feed-panel" aria-labelledby="profile-card-heading">
+        <div class="panel-header-row">
+          <h2 id="profile-card-heading">My Profile</h2>
+          <span class="rotation-badge" id="modal-household-badge">123 Lane · 3 Roommates</span>
+        </div>
+
+        <form id="profile-edit-form" class="profile-form-stack">
+          <div class="form-group">
+            <label for="profile-name-input">Display name</label>
+            <input type="text" id="profile-name-input" maxlength="24" required />
+          </div>
+
+          <div class="form-group">
+            <label for="profile-email-input">Email</label>
+            <input type="email" id="profile-email-input" required />
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="rotation-sidebar" aria-label="Household settings">
+
+        <section class="sidebar-card" id="edit-house">
+          <div class="sidebar-card-head">
+            <h3>Edit Household</h3>
+            <span class="rotation-badge" id="household-invite-code">LANE-123</span>
+          </div>
+          <p class="sidebar-hint">Rename your house, copy the invite code, or update the rotation order.</p>
+
+          <form id="edit-household-form" class="profile-form-stack">
+            <div class="form-group">
+              <label for="household-name-input">Household name</label>
+              <div class="inline-field-row">
+                <input type="text" id="household-name-input" maxlength="28" required />
+                <button type="button" id="copy-invite-btn" class="btn-secondary-teal">Copy Code</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Rotation Order (<span id="roommate-count-label">3</span> Roommates)</label>
+              <ul id="household-members-list" class="house-members-list"></ul>
+            </div>
+
+            <div class="inline-field-row">
+              <input type="text" id="new-roommate-input" placeholder="Add roommate name..." maxlength="20" />
+              <button type="button" id="add-roommate-btn" class="btn-secondary-teal">+ Add</button>
+            </div>
+
+            <div class="modal-actions">
+              <button type="submit" class="btn btn-primary">Save Household</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="sidebar-card" id="join-house">
+          <div class="sidebar-card-head">
+            <h3>Switch or Join</h3>
+          </div>
+          <p class="sidebar-hint">Switch between households, start a new one, or enter an invite code.</p>
+
+          <div class="profile-form-stack">
+            <div id="saved-households-list" class="saved-houses-list"></div>
+
+            <form id="create-household-form" class="house-sub-card">
+              <label for="create-house-name">Create a new household</label>
+              <div class="inline-field-row">
+                <input type="text" id="create-house-name" placeholder="e.g., 408 Oak Apt 2B" required />
+                <button type="submit" class="btn btn-primary">Create</button>
+              </div>
+            </form>
+
+            <form id="join-household-form" class="house-sub-card">
+              <label for="join-house-code">Join with an invite code</label>
+              <div class="inline-field-row">
+                <input type="text" id="join-house-code" placeholder="e.g., OAK-408" maxlength="12" required />
+                <button type="submit" class="btn btn-primary">Join</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </aside>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

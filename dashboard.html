@@ -1,102 +1,164 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, intial-scale 1.0">
-    <title>Relay | Household Supply Sharing</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay | Household Supply Sharing</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="page-dashboard">
-<header class="site-header">
+
+  <header class="site-header">
     <div class="nav-container">
-      <a href="index.html" class="logo">Relay</a>
-      <nav class="main-nav">
+      <a href="dashboard.html" class="logo" aria-label="Relay Home">
+        <span class="logo-text">Relay</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="dashboard.html" class="active" aria-current="page">Dashboard</a></li>
           <li><a href="request.html">Requests</a></li>
           <li><a href="activity.html">Activity</a></li>
         </ul>
       </nav>
+
       <div class="nav-actions">
         <details class="household-menu">
-          <summary class="household-trigger">
+          <summary class="household-trigger" aria-label="Switch household, currently 123 Lane">
             <span>123 Lane</span>
-            <span class="chevron" aria-hidden="true">▾</span>
+            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
           </summary>
-          <div class="household-dropdown">
-            <a href="#" class="dropdown-item active">
-               <span>123 Lane</span>
-               <span class="checkmark"></span>
+          <div class="household-dropdown" role="menu">
+            <a href="#" class="dropdown-item active" role="menuitem">
+              <span>123 Lane</span>
+              <span class="checkmark" aria-hidden="true">✓</span>
             </a>
-           <a href="#" class="dropdown-item">Edit household</a>
-           <a href="#" class="dropdown-item">+ Add or join household</a>
-           <hr class="dropdown-divider">
-           <a href="login.html" class="dropdown-item sign-out">Sign out</a>
+            <a href="profile.html#edit-house" class="dropdown-item" role="menuitem">Edit household</a>
+            <a href="profile.html#join-house" class="dropdown-item" role="menuitem">+ Add or join household</a>
+            <hr class="dropdown-divider">
+            <a href="login.html" class="dropdown-item sign-out" role="menuitem">Sign out</a>
           </div>
         </details>
+
+        <a href="profile.html" class="profile-pic" title="Susie" aria-label="Susie's profile">S</a>
       </div>
     </div>
   </header>
 
-
   <main class="dashboard-main">
     <section class="staples-section" aria-labelledby="staples-heading">
-    <div class="section-header">
-      <div class="section-title-group">
-        <h1>This week's staples</h1>
-        <p class="subhead"> Whose turn is it to restock each household essential.</p>
+      <div class="section-header">
+        <div class="section-title-group">
+          <h1 id="staples-heading">This week's staples</h1>
+          <p class="subhead">Whose turn is it to restock each household essential.</p>
         </div>
-        <button type="button" class="btn btn-primary" id="open-staple-modal"></button>>+ Add Staple</button>
+        <button type="button" id="open-staple-modal" class="btn btn-primary">+ Add Staple</button>
       </div>
 
-      <div class="staples-list">
+      <div class="staples-list" id="active-staples-list">
+        <article class="staple-card theme-pink">
+          <div class="card-top">
+            <button type="button" class="status-badge" title="Click to change status">Out!</button>
+            <div class="staple-icon-box">
+              <img src="images/toilet-paper.png" alt="Toilet Paper" />
+            </div>
+          </div>
 
-        <article class="staple-card">
-          <button type="button" class="btn-swap" aria-label="Swap Item">⇄</button>
-          <div class="staple-icon-box bg-sage">
-            <img src="" alt="">
+          <div class="card-bottom">
+            <h2 class="staple-title">Toilet paper</h2>
+            <p class="staple-meta">12-roll pack</p>
+
+            <div class="card-footer">
+              <div class="assignee-row">
+                <span class="avatar">M</span>
+                <span class="assignee-name">Maya's turn</span>
+              </div>
+              <button type="button" class="btn btn-primary">I'll get it</button>
+            </div>
           </div>
-          <h2 class="staple-title">Toilet paper</h2>
-          <p class="staple-meta">12-roll pack</p>
-          <div class="assignee-row">
-            <span class="avatar avatar-pink">M</span>
-            <span class="assignee-name">Maya's turn</span>
-          </div>
-          <button type="button" class="btn btn-primary btn-full">I'll get it</button>
         </article>
 
-          
-        <article class="staple-card">
-          <button type="button" class="btn-swap" aria-label="Swap Item">⇄</button>
-          <div class="staple-icon-box bg-sage">
-            <img src="" alt="">
+        <article class="staple-card theme-orange">
+          <div class="card-top">
+            <button type="button" class="status-badge" title="Click to change status">Running low</button>
+            <div class="staple-icon-box">
+              <img src="images/trash-bag.png" alt="Trash Bags" />
+            </div>
           </div>
-          <h2 class="staple-title">Dish soap</h2>
-          <p class="staple-meta">Fragrance-free</p>
-          <div class="assignee-row">
-            <span class="avatar avatar-pink">M</span>
-            <span class="assignee-name">Maya's turn</span>
+
+          <div class="card-bottom">
+            <h2 class="staple-title">Trash Bags</h2>
+            <p class="staple-meta">Large Size</p>
+
+            <div class="card-footer">
+              <div class="assignee-row">
+                <span class="avatar">S</span>
+                <span class="assignee-name">Sam's turn</span>
+              </div>
+              <button type="button" class="btn btn-primary">I'll get it</button>
+            </div>
           </div>
-          <button type="button" class="btn btn-primary btn-full">I'll get it</button>
         </article>
-        
-           <article class="staple-card is-your-turn">
-          <button type="button" class="btn-swap" aria-label="Swap Item">⇄</button>
-          <div class="staple-icon-box bg-sage">
-            <img src="" alt="">
-          </div>
-          <h2 class="staple-title">Dish soap</h2>
-          <p class="staple-meta">Fragrance-free</p>
-          <div class="assignee-row">
-            <span class="avatar avatar-pink">M</span>
-            <span class="assignee-name">Maya's turn</span>
-          </div>
-          <button type="button" class="btn btn-primary btn-full">I'll get it</button>
-        </article>
-        
       </div>
-   </section>
+    </section>
+
+    <section class="stocked-section" aria-labelledby="stocked-heading">
+      <div class="stocked-header">
+        <h2 id="stocked-heading">Stocked for the house</h2>
+        <p>All set for now—click a badge if you're running low.</p>
+      </div>
+
+      <div class="staples-list" id="stocked-staples-list">
+        <article class="staple-card theme-green">
+          <div class="card-top">
+            <button type="button" class="status-badge" title="Click to change status">Stocked</button>
+            <div class="staple-icon-box">
+              <img src="images/dish.png" alt="Dish Soap" />
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <h2 class="staple-title">Dish Soap</h2>
+            <p class="staple-meta">16oz Bottle</p>
+
+            <div class="card-footer">
+              <div class="assignee-row">
+                <span class="avatar">S</span>
+                <span class="assignee-name">Susie's turn</span>
+              </div>
+              <button type="button" class="btn btn-primary">Stocked ✓</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
-  
+  <dialog id="add-staple-modal" class="staple-modal">
+    <form id="add-staple-form" method="dialog">
+      <div class="modal-header">
+        <h2>Add a household staple</h2>
+        <button type="button" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="form-group">
+        <label for="staple-name">Item name</label>
+        <input type="text" id="staple-name" placeholder="e.g., Paper towels" required />
+      </div>
+
+      <div class="form-group">
+        <label for="staple-detail">Detail or size</label>
+        <input type="text" id="staple-detail" placeholder="e.g., 6-pack mega rolls" required />
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary">Add to list</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
